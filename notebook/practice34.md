@@ -168,11 +168,9 @@ alpine-pcswf   0/1     Completed   0          3m27s
 alpine-rqrzz   0/1     Completed   0          78s
 alpine-tl77j   0/1     Completed   0          3m27s
 
-$ kubectl get pods --output=yaml --selector=job-name=alpine | yq .items[].spec.nodeName |
-sort | uniq --count
-      3 cluster-worker-green
-      3 cluster-worker-red
-      3 cluster-worker-yellow
+$ kubectl get jobs.batch --selector=job-name=alpine
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+alpine   Complete   9/9           4m06s      4m09s
 
 $ kubectl get jobs.batch --selector=job-name=alpine
 No resources found in default namespace.
@@ -246,6 +244,10 @@ alpine   Complete   3/3           3m12s      3m16s
 $ kubectl get pods --output=yaml --selector=job-name=alpine | yq .items[].spec.nodeName |
 sort | uniq --count
       3 cluster-worker-green
+
+$ kubectl get jobs.batch --selector=job-name=alpine
+NAME     STATUS     COMPLETIONS   DURATION   AGE
+alpine   Complete   9/9           4m05s      4m10s
 
 $ kubectl get jobs.batch --selector=job-name=alpine
 No resources found in default namespace.
