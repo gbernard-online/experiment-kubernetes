@@ -141,7 +141,7 @@ $ kubectl top pod --selector=app=apache
 NAME                      CPU(cores)   MEMORY(bytes)
 apache-5b75577d5d-mjzwr   1001m        14Mi
 
-$ kubectl autoscale deployment apache --cpu=500m --dry-run=client --max=9 --output=yaml | 
+$ kubectl autoscale deployment apache --cpu=500m --dry-run=client --max=9 --output=yaml |
 kubectl-neat | tee horizontalpodautoscaler.yaml
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
