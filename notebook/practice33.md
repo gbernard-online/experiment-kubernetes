@@ -18,7 +18,7 @@ https://www.youtube.com/watch?v=JIXnwwly2H8&list=PLn6POgpklwWo6wiy2G3SjBubF6zXjk
 $ kubectl api-resources --no-headers | fgrep horizontalpodautoscalers
 |...|
 
-$ kubectl explain horizontalpodautoscaler --output=plaintext-openapiv2
+$ kubectl explain horizontalpodautoscalers --output=plaintext-openapiv2
 |...|
 
 $ kubectl explain horizontalpodautoscalers.spec --output=plaintext-openapiv2
