@@ -41,7 +41,8 @@
 [Practice #31](notebook/practice31.md) Probe Startup Liveness Readiness  
 [Practice #32](notebook/practice32.md) Resource Limit Request  
 [Practice #33](notebook/practice33.md) HorizontalPodAutoscaling  
-[Practice #34](notebook/practice34.md) Job
+[Practice #34](notebook/practice34.md) Job  
+[Practice #35](notebook/practice35.md) CronJob
 
 [Purge](notebook/purge.md)
 
