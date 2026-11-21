@@ -14,10 +14,8 @@ https://microk8s.io/docs/command-reference#heading--microk8s-kubectl
 https://microk8s.io/docs/addons
 
 https://kind.sigs.k8s.io/docs/user/configuration  
-https://kind.sigs.k8s.io/docs/user/ingress  
 https://iamunnip.hashnode.dev/kind-creating-a-kubernetes-cluster-part-1  
 https://iamunnip.hashnode.dev/kind-configuring-extra-port-mappings-ipv6-networking-part-4  
-https://iamunnip.hashnode.dev/kind-setting-up-an-ingress-controller-part-5
 
 https://www.youtube.com/watch?v=23MhuIVYMHE&list=PLn6POgpklwWo4TTIjWOnYGmw2MHDN1HAL  
 https://www.youtube.com/watch?v=buRvk-Atyes&list=PLn6POgpklwWo4TTIjWOnYGmw2MHDN1HAL  
@@ -326,32 +324,6 @@ enabled
 ```
 
 ```bash
-$ sudo microk8s enable ingress
-Infer repository core for addon ingress
-Enabling Ingress
-ingressclass.networking.k8s.io/public created
-ingressclass.networking.k8s.io/nginx created
-namespace/ingress created
-serviceaccount/nginx-ingress-microk8s-serviceaccount created
-clusterrole.rbac.authorization.k8s.io/nginx-ingress-microk8s-clusterrole created
-role.rbac.authorization.k8s.io/nginx-ingress-microk8s-role created
-clusterrolebinding.rbac.authorization.k8s.io/nginx-ingress-microk8s created
-rolebinding.rbac.authorization.k8s.io/nginx-ingress-microk8s created
-configmap/nginx-load-balancer-microk8s-conf created
-configmap/nginx-ingress-tcp-microk8s-conf created
-configmap/nginx-ingress-udp-microk8s-conf created
-daemonset.apps/nginx-ingress-microk8s-controller created
-Ingress is enabled
-
-$ kubectl wait pods --for=condition=ready \
---namespace=ingress --selector=name=nginx-ingress-microk8s --timeout=60s
-pod/nginx-ingress-microk8s-controller-8wfnl condition met
-
-$ microk8s status --addon=ingress
-enabled
-```
-
-```bash
 $ microk8s enable hostpath-storage
 Infer repository core for addon hostpath-storage
 Enabling default storage class.
@@ -366,8 +338,8 @@ clusterrolebinding.rbac.authorization.k8s.io/microk8s-hostpath created
 Storage will be available soon.
 
 $ kubectl wait pods --for=condition=ready \
---namespace=ingress --selector=name=nginx-ingress-microk8s --timeout=60s
-pod/nginx-ingress-microk8s-controller-8wfnl condition met
+--namespace=kube-system --selector=k8s-app=hostpath-provisioner
+pod/hostpath-provisioner-7f665d64f6-ddjld condition met
 
 $ microk8s status --addon=hostpath-storage
 enabled
@@ -549,50 +521,6 @@ apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
 $ kubectl wait pods --for=condition=ready \
 --namespace=kube-system --selector=k8s-app=metrics-server
 pod/metrics-server-7dbd8b5cc9-brs2z condition met
-
-$ rm --verbose kustomization.yaml
-removed 'kustomization.yaml'
-```
-
-```bash
-$ cat >kustomization.yaml <<EOF
-patches:
-- patch: |-
-    - op: add
-      path: /spec/template/spec/nodeSelector/node-role.kubernetes.io~1control-plane
-      value: ''
-  target:
-    kind: Deployment
-    name: ingress-nginx-controller
-    namespace: ingress-nginx
-resources:
-- https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/kind/deploy.yaml
-EOF
-
-$ kubectl apply --kustomize=.
-namespace/ingress-nginx created
-serviceaccount/ingress-nginx created
-serviceaccount/ingress-nginx-admission created
-role.rbac.authorization.k8s.io/ingress-nginx created
-role.rbac.authorization.k8s.io/ingress-nginx-admission created
-clusterrole.rbac.authorization.k8s.io/ingress-nginx created
-clusterrole.rbac.authorization.k8s.io/ingress-nginx-admission created
-rolebinding.rbac.authorization.k8s.io/ingress-nginx created
-rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
-clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx created
-clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
-configmap/ingress-nginx-controller created
-service/ingress-nginx-controller created
-service/ingress-nginx-controller-admission created
-deployment.apps/ingress-nginx-controller created
-job.batch/ingress-nginx-admission-create created
-job.batch/ingress-nginx-admission-patch created
-ingressclass.networking.k8s.io/nginx created
-validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admission created
-
-$ kubectl wait pods --for=condition=ready \
---namespace=ingress-nginx --selector=app.kubernetes.io/component=controller --timeout=60s
-pod/ingress-nginx-controller-5db8bc667-2qvdj condition met
 
 $ rm --verbose kustomization.yaml
 removed 'kustomization.yaml'
