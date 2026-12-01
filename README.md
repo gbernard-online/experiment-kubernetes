@@ -42,7 +42,8 @@
 [Practice #32](notebook/practice32.md) Resource Limit Request  
 [Practice #33](notebook/practice33.md) HorizontalPodAutoscaling  
 [Practice #34](notebook/practice34.md) Job  
-[Practice #35](notebook/practice35.md) CronJob
+[Practice #35](notebook/practice35.md) CronJob  
+[Practice #36](notebook/practice36.md) Ingress Nginx
 
 [Purge](notebook/purge.md)
 
