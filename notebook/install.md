@@ -82,6 +82,33 @@ kustomizeVersion: v5.7.1
 ```
 
 ```bash
+$ sudo mkdir --verbose /opt/helm
+mkdir: created directory '/opt/helm'
+
+$ curl --fail --location --show-error --silent \
+https://api.github.com/repos/helm/helm/releases/latest | jq .tag_name
+"v3.22.0"
+
+$ curl --fail --location --show-error --silent \
+https://get.helm.sh/helm-v3.22.0-linux-amd64.tar.gz |
+sudo tar --directory=/opt/helm --extract --gunzip --strip-components=1 --verbose
+linux-amd64/helm
+linux-amd64/README.md
+linux-amd64/LICENSE
+
+$ sudo chown --verbose root:root /opt/helm/{helm,LICENSE,README.md}
+changed ownership of '/opt/helm/helm' from 1001:1001 to root:root
+changed ownership of '/opt/helm/LICENSE' from 1001:1001 to root:root
+changed ownership of '/opt/helm/README.md' from 1001:1001 to root:root
+
+$ sudo ln --symbolic --verbose /opt/helm/helm /usr/local/bin/helm
+'/usr/local/bin/helm' -> '/opt/helm/helm'
+
+$ helm version --short
+v3.22.0+g144ca65
+```
+
+```bash
 $ sudo mkdir --verbose /opt/kubectl-neat
 mkdir: created directory '/opt/kubectl-neat'
 
@@ -221,6 +248,7 @@ if [ -x "$(command -v microk8s)" ]; then
   if [ -r /var/snap/microk8s/current/credentials/client.config ]; then
     export KUBECONFIG=/var/snap/microk8s/current/credentials/client.config
   fi
+  alias helm=microk8s.helm
 fi
 
 $ sudo usermod --append --groups=microk8s user
@@ -297,6 +325,14 @@ ubuntu   Ready    <none>   7m10s   v1.32.8
 $ kubectl get services
 NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
 kubernetes   ClusterIP   10.152.183.1   <none>        443/TCP   7m31s
+```
+
+```bash
+$ helm version --short
+v3.18.6+gb76a950
+
+$ helm list
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
 ```
 
 ```bash
