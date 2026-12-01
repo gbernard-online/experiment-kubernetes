@@ -53,9 +53,6 @@ validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admiss
 $ kubectl wait pods --for=condition=ready \
 --namespace=ingress-nginx --selector=app.kubernetes.io/component=controller
 pod/ingress-nginx-controller-5db8bc667-2qvdj condition met
-
-$ rm --verbose kustomization.yaml
-removed 'kustomization.yaml'
 ```
 
 ```bash
@@ -183,6 +180,9 @@ removed 'ingress.yaml'
 ```bash
 $ kubectl delete namespaces ingress-nginx
 namespace "ingress-nginx" deleted
+
+$ rm --verbose kustomization.yaml
+removed 'kustomization.yaml'
 ```
 
 &nbsp;
