@@ -273,6 +273,9 @@ removed 'values.yaml'
 
 $ kubectl delete \
 --filename=https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+
+$ helm repo remove traefik
+"traefik" has been removed from your repositories
 ```
 
 &nbsp;
