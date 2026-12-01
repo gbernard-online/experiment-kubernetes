@@ -2,6 +2,7 @@
 
 ## REFERENCES
 
+https://github.com/kubernetes/ingress-nginx  
 https://kind.sigs.k8s.io/docs/user/ingress
 
 https://www.youtube.com/watch?v=FPTGQQ0naHY&list=PLn6POgpklwWo6wiy2G3SjBubF6zXjksap  
@@ -25,10 +26,29 @@ patches:
     name: ingress-nginx-controller
     namespace: ingress-nginx
 resources:
-- https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/deploy/static/provider/kind/deploy.yaml
+- https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
 EOF
 
 $ kubectl apply --kustomize=.
+namespace/ingress-nginx created
+serviceaccount/ingress-nginx created
+serviceaccount/ingress-nginx-admission created
+role.rbac.authorization.k8s.io/ingress-nginx created
+role.rbac.authorization.k8s.io/ingress-nginx-admission created
+clusterrole.rbac.authorization.k8s.io/ingress-nginx unchanged
+clusterrole.rbac.authorization.k8s.io/ingress-nginx-admission unchanged
+rolebinding.rbac.authorization.k8s.io/ingress-nginx created
+rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx unchanged
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx-admission unchanged
+configmap/ingress-nginx-controller created
+service/ingress-nginx-controller created
+service/ingress-nginx-controller-admission created
+deployment.apps/ingress-nginx-controller created
+job.batch/ingress-nginx-admission-create created
+job.batch/ingress-nginx-admission-patch created
+ingressclass.networking.k8s.io/nginx unchanged
+validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admission configured
 
 $ kubectl wait pods --for=condition=ready \
 --namespace=ingress-nginx --selector=app.kubernetes.io/component=controller
