@@ -140,12 +140,17 @@ $ kubectl get ingresses.networking.k8s.io nginx
 NAME    CLASS    HOSTS             ADDRESS   PORTS   AGE
 nginx   <none>   nginx.localhost             80      18s
 
-$ docker exec cluster-control-plane \
-curl --connect-timeout 5 --fail --show-error --silent nginx.localhost
-
 $ host nginx.localhost
 nginx.localhost has address 127.0.0.1
 nginx.localhost has IPv6 address ::
+
+docker exec cluster-control-plane \
+curl --connect-timeout 5 --fail --ipv6 --show-error --silent nginx.localhost
+curl: (7) Failed to connect to nginx.localhost port 80 after 0 ms: Could not connect to server
+
+$ docker exec cluster-control-plane \
+curl --connect-timeout 5 --fail --ipv4 --show-error --silent nginx.localhost
+nginx-76fc9dc656-8tct2
 
 $ curl --connect-timeout 5 --fail --ipv6 --show-error --silent nginx.localhost
 curl: (7) Failed to connect to nginx.localhost port 80 after 0 ms: Couldnʼt connect to server
