@@ -4,7 +4,7 @@
 
 https://gateway-api.sigs.k8s.io/reference/api-types/gateway  
 https://gateway-api.sigs.k8s.io/reference/api-types/httproute  
-https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway
+https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway  
 https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-crd
 
 https://www.youtube.com/watch?v=7Rr_mtpzQGA&list=PLn6POgpklwWo6wiy2G3SjBubF6zXjksap  
@@ -93,7 +93,7 @@ $ helm list --namespace=traefik --output=json | jq
   }
 ]
 
-$ kubectl get gateways.gateway.networking.k8s.io traefik-gateway --namespace=traefik --output=yaml | 
+$ kubectl get gateways.gateway.networking.k8s.io traefik-gateway --namespace=traefik --output=yaml |
 kubectl-neat
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
