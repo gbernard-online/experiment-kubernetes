@@ -43,7 +43,8 @@
 [Practice #33](notebook/practice33.md) HorizontalPodAutoscaling  
 [Practice #34](notebook/practice34.md) Job  
 [Practice #35](notebook/practice35.md) CronJob  
-[Practice #36](notebook/practice36.md) Ingress Nginx
+[Practice #36](notebook/practice36.md) Ingress Nginx  
+[Practice #37](notebook/practice37.md) APIGateway Traefik
 
 [Purge](notebook/purge.md)
 
