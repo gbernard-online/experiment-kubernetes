@@ -94,8 +94,8 @@ $ kubectl expose deployment nginx --port=8080 --target-port=80
 service/nginx exposed
 
 $ kubectl get services nginx --output=wide
-NAME    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE     SELECTOR
-nginx   ClusterIP   10.96.111.33   <none>        8080/TCP   2m15s   app=nginx
+NAME    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+nginx   ClusterIP   10.96.111.33   <none>        8080/TCP   25s   app=nginx
 
 $ curl --connect-timeout 5 --fail --show-error --silent 10.96.111.33:8080
 curl: (7) Failed to connect to 10.96.111.33 port 8080 after 1 ms: Couldnʼt connect to server
@@ -107,6 +107,10 @@ nginx-76fc9dc656-8tct2
 $ docker exec cluster-control-plane \
 curl --connect-timeout 5 --fail --show-error --silent 10.96.111.33:8080
 nginx-76fc9dc656-c2jjs
+
+$ docker exec cluster-control-plane \
+curl --connect-timeout 5 --fail --show-error --silent 10.96.111.33:8080
+nginx-76fc9dc656-89f25
 
 $ docker exec cluster-control-plane \
 curl --connect-timeout 5 --fail --show-error --silent 10.96.111.33:8080
