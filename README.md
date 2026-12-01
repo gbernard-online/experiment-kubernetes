@@ -44,7 +44,7 @@
 [Practice #34](notebook/practice34.md) Job  
 [Practice #35](notebook/practice35.md) CronJob  
 [Practice #36](notebook/practice36.md) Ingress Nginx  
-[Practice #37](notebook/practice37.md) Gateway Traefik
+[Practice #37](notebook/practice37.md) GatewayAPI Traefik HTTPRoute
 
 [Purge](notebook/purge.md)
 

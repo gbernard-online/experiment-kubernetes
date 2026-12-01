@@ -2,12 +2,13 @@
 
 ## REFERENCES
 
-https://doc.traefik.io/traefik-hub/api-gateway/intro  
-https://doc.traefik.io/traefik-hub/api-gateway/getting-started
+https://gateway-api.sigs.k8s.io/reference/api-types/gateway  
+https://gateway-api.sigs.k8s.io/reference/api-types/httproute  
+https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-gateway
+https://doc.traefik.io/traefik/reference/install-configuration/providers/kubernetes/kubernetes-crd
 
 https://www.youtube.com/watch?v=7Rr_mtpzQGA&list=PLn6POgpklwWo6wiy2G3SjBubF6zXjksap  
 https://www.youtube.com/watch?v=Y2piUwxXiJQ&list=PLn6POgpklwWo6wiy2G3SjBubF6zXjksap
-
 
 ## PRACTICE #37 - KUBERNETES - KIND - UBUNTU 24
 
@@ -119,6 +120,19 @@ spec:
     protocol: HTTP
 ```
 
+```bash
+$ kubectl explain httproutes --output=plaintext-openapiv2
+|...|
+
+$ kubectl explain httproutes.spec --output=plaintext-openapiv2
+|...|
+
+$ kubectl explain httproutes.spec.parentRefs --output=plaintext-openapiv2
+|...|
+
+$ kubectl explain httproutes.spec.rules --output=plaintext-openapiv2
+|...|
+```
 
 ```bash
 $ kubectl create deployment nginx --image=nginx:alpine --replicas=3 \

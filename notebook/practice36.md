@@ -56,19 +56,19 @@ pod/ingress-nginx-controller-5db8bc667-2qvdj condition met
 ```
 
 ```bash
-$ kubectl explain ingress --output=plaintext-openapiv2
+$ kubectl explain ingresses --output=plaintext-openapiv2
 |...|
 
-$ kubectl explain ingress.spec --output=plaintext-openapiv2
+$ kubectl explain ingresses.spec --output=plaintext-openapiv2
 |...|
 
-$ kubectl explain ingress.spec.rules --output=plaintext-openapiv2
+$ kubectl explain ingresses.spec.rules --output=plaintext-openapiv2
 |...|
 
-$ kubectl explain ingress.spec.rules.http --output=plaintext-openapiv2
+$ kubectl explain ingresses.spec.rules.http --output=plaintext-openapiv2
 |...|
 
-$ kubectl explain ingress.spec.rules.http.paths --output=plaintext-openapiv2
+$ kubectl explain ingresses.spec.rules.http.paths --output=plaintext-openapiv2
 |...|
 ```
 
